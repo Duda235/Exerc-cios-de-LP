@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 19</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Tabuada de 1 a 10</h1> <hr>
+
+    <div id="tabuadaContainer" class="tabuada-container">
+        </div>
+
+    <script>
+        function generateMultiplicationTables() {
+            const container = document.getElementById("tabuadaContainer");
+
+            for (let i = 1; i <= 10; i++) {
+
+                const tabuadaCard = document.createElement("div");
+                tabuadaCard.classList.add("tabuada-card");
+
+                const title = document.createElement("h2");
+                title.innerText = `Tabuada do ${i}`;
+                tabuadaCard.appendChild(title);
+
+                for (let j = 1; j <= 10; j++) {
+                    const result = i * j;
+                    const p = document.createElement("p");
+                    p.innerText = `${i} x ${j} = ${result}`;
+                    tabuadaCard.appendChild(p);
+                }
+
+                container.appendChild(tabuadaCard);
+            }
+        }
+        generateMultiplicationTables();
+    </script>
+</body>
+</html>

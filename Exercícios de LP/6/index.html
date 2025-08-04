@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Aplicar Reajuste de 5%</h1> <hr>
+
+    <p>Insira um valor para ver ele reajustado em 5%:</p>
+
+    <label for="valorOriginal">Valor Original (R$):</label>
+    <input type="number" id="valorOriginal" step="0.01"><br><br>
+
+    <button onclick="aplicarReajuste()">Reajustar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+
+        function aplicarReajuste() {
+            // Pega o valor do input e o converte para número
+            const valorOriginal = parseFloat(document.getElementById('valorOriginal').value);
+
+            // Verifica se o input é um número válido e positivo
+            if (isNaN(valorOriginal) || valorOriginal < 0) {
+                document.getElementById('resultado').innerText = "Por favor, insira um valor numérico válido e positivo.";
+                return; // Sai da função se o input for inválido
+            }
+
+            // Calcula o valor reajustado em 5%
+            // Multiplicamos por 1.05 para adicionar 5% ao valor original
+            const valorReajustado = valorOriginal * 1.05;
+
+            // Exibe o resultado na página, formatado para duas casas decimais
+            document.getElementById('resultado').innerText = `O valor original era R$ ${valorOriginal.toFixed(2)}. Com o reajuste de 5%, o novo valor é R$ ${valorReajustado.toFixed(2)}.`;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 22</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Calculadora de Divisão Inteira e Resto</h1> <hr>
+
+    <label for="valueA">Valor A (Dividendo):</label>
+    <input type="number" id="valueA" placeholder="Ex: 17"><br>
+
+    <label for="valueB">Valor B (Divisor):</label>
+    <input type="number" id="valueB" placeholder="Ex: 5"><br>
+
+    <button onclick="calculateDivision()">Calcular</button>
+
+    <div id="resultContainer">
+        </div>
+
+    <script>
+        function calculateDivision() {
+            const valueAInput = document.getElementById("valueA");
+            const valueBInput = document.getElementById("valueB");
+
+            const valueA = parseInt(valueAInput.value);
+            const valueB = parseInt(valueBInput.value);
+
+            const resultContainer = document.getElementById("resultContainer");
+            resultContainer.innerHTML = "";
+
+            if (isNaN(valueA) || isNaN(valueB)) {
+                resultContainer.innerHTML = "<p class='error'>Por favor, insira valores numéricos válidos para A e B.</p>";
+                return;
+            }
+            if (!Number.isInteger(valueA) || !Number.isInteger(valueB)) {
+                resultContainer.innerHTML = "<p class='error'>Por favor, insira apenas números inteiros.</p>";
+                return;
+            }
+            if (valueB === 0) {
+                resultContainer.innerHTML = "<p class='error'>Erro: Não é possível dividir por zero!</p>";
+                return;
+            }
+
+            const quotient = Math.floor(valueA / valueB);
+
+            const remainder = valueA % valueB;
+
+            resultContainer.innerHTML = `
+                <p>Dividendo (A): <strong>${valueA}</strong></p>
+                <p>Divisor (B): <strong>${valueB}</strong></p>
+                <p>Quociente da Divisão: <strong>${quotient}</strong></p>
+                <p>Resto da Divisão: <strong>${remainder}</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Verificador de Valores Booleanos</h1> <hr>
+
+  <label for="valor1">Valor 1 (true ou false):</label>
+  <input type="text" id="valor1"><br>
+
+  <label for="valor2">Valor 2 (true ou false):</label>
+  <input type="text" id="valor2"><br>
+
+  <button onclick="verificarBooleanos()">Verificar</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function verificarBooleanos() {
+      let valor1 = document.getElementById("valor1").value.toLowerCase() === "true";
+      let valor2 = document.getElementById("valor2").value.toLowerCase() === "true";
+
+      let resultado = "";
+
+      if ((valor1 && valor2) || (!valor1 && !valor2)) {
+        resultado = "Ambos são VERDADEIROS ou ambos são FALSOS.";
+      } else {
+        resultado = "Os valores são diferentes (um é VERDADEIRO e o outro é FALSO).";
+      }
+
+      document.getElementById("resultado").innerText = resultado;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <h1>Verificar Soma de A e B em Relação a C</h1>
+
+    <p>Insira os valores abaixo para A, B e C.</p>
+
+    <label for="valorA">Valor de A:</label>
+    <input type="number" id="valorA"><br>
+
+    <label for="valorB">Valor de B:</label>
+    <input type="number" id="valorB"><br>
+
+    <label for="valorC">Valor de C:</label>
+    <input type="number" id="valorC"><br>
+
+    <button onclick="calcular()">Calcular e Verificar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            const A = parseFloat(document.getElementById('valorA').value);
+            const B = parseFloat(document.getElementById('valorB').value);
+            const C = parseFloat(document.getElementById('valorC').value);
+
+            if (isNaN(A) || isNaN(B) || isNaN(C)) {
+                document.getElementById('resultado').innerText = "Por favor, insira valores numéricos válidos para A, B e C.";
+                return;
+            }
+
+            const soma = A + B;
+
+            let mensagem = `A soma de A (${A}) e B (${B}) é: ${soma}. `;
+
+            if (soma < C) {
+                mensagem += `A soma (${soma}) é menor que C (${C}).`;
+            } else {
+                mensagem += `A soma (${soma}) não é menor que C (${C}).`;
+            }
+
+            document.getElementById('resultado').innerText = mensagem;
+        }
+    </script>
+    
+</body>
+</html>

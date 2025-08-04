@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 16</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Classificador de Triângulos</h1> <hr>
+
+    <label for="sideA">Lado A:</label>
+    <input type="number" id="sideA" placeholder="Comprimento do lado A"><br>
+
+    <label for="sideB">Lado B:</label>
+    <input type="number" id="sideB" placeholder="Comprimento do lado B"><br>
+
+    <label for="sideC">Lado C:</label>
+    <input type="number" id="sideC" placeholder="Comprimento do lado C"><br>
+
+    <button onclick="classifyTriangle()">Classificar Triângulo</button>
+
+    <p id="result"></p>
+
+    <script>
+        function classifyTriangle() {
+            const sideA = parseFloat(document.getElementById("sideA").value);
+            const sideB = parseFloat(document.getElementById("sideB").value);
+            const sideC = parseFloat(document.getElementById("sideC").value);
+
+            if (isNaN(sideA) || isNaN(sideB) || isNaN(sideC) || sideA <= 0 || sideB <= 0 || sideC <= 0) {
+                document.getElementById("result").innerText = "Por favor, insira valores numéricos positivos para todos os lados.";
+                return;
+            }
+
+            if (!((sideA + sideB > sideC) && (sideA + sideC > sideB) && (sideB + sideC > sideA))) {
+                document.getElementById("result").innerText = "Os valores inseridos NÃO formam um triângulo válido.";
+                return;
+            }
+
+            let triangleType = "";
+            if (sideA === sideB && sideB === sideC) {
+                triangleType = "Equilátero";
+            } else if (sideA === sideB || sideA === sideC || sideB === sideC) {
+                triangleType = "Isósceles";
+            } else {
+                triangleType = "Escaleno";
+            }
+
+            document.getElementById("result").innerText = `Os valores formam um triângulo ${triangleType}.`;
+        }
+    </script>
+</body>
+</html>

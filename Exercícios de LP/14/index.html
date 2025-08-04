@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 14</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <h1>Trocar Valores de A e B</h1> <hr>
+
+  <label for="valorA">Valor de A:</label>
+  <input type="text" id="valorA"><br><br>
+
+  <label for="valorB">Valor de B:</label>
+  <input type="text" id="valorB"><br><br>
+
+  <button onclick="trocarValores()">Trocar</button>
+
+  <h3>Resultado:</h3>
+  <p id="resultado"></p>
+
+  <script>
+    function trocarValores() {
+      let A = document.getElementById("valorA").value;
+      let B = document.getElementById("valorB").value;
+
+      // Troca de valores usando variável temporária
+      let temp = A;
+      A = B;
+      B = temp;
+
+      document.getElementById("resultado").innerText = `Novo valor de A: ${A}, Novo valor de B: ${B}`;
+    }
+  </script>
+</body>
+</html>

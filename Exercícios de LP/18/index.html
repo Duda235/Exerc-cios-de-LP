@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 18</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Calculadora de Crescimento</h1> <hr>
+
+    <p>Francisco: Altura inicial de 1.50m, cresce 2 cm por ano.</p>
+    <p>Sara: Altura inicial de 1.10m, cresce 3 cm por ano.</p>
+
+    <button onclick="calculateGrowth()">Calcular Anos</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateGrowth() {
+            let franciscoHeightCm = 150;
+            let saraHeightCm = 110;
+
+            const franciscoGrowthCmPerYear = 2;
+            const saraGrowthCmPerYear = 3;
+
+            let years = 0;
+
+            while (saraHeightCm <= franciscoHeightCm) {
+                franciscoHeightCm += franciscoGrowthCmPerYear;
+                saraHeightCm += saraGrowthCmPerYear;
+                years++;
+            }
+
+            document.getElementById("result").innerText = 
+                `Serão necessários ${years} anos para que Sara seja maior que Francisco.`;
+        }
+    </script>
+</body>
+</html>

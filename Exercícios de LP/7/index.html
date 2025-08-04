@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Verificar Se Ambos São VERDADEIRO ou FALSO</h1>
+
+    <p>Selecione os valores lógicos para A e B:</p>
+
+    <label for="valorA">Valor de A:</label>
+    <select id="valorA">
+        <option value="true">VERDADEIRO</option>
+        <option value="false">FALSO</option>
+    </select><br><br>
+
+    <label for="valorB">Valor de B:</label>
+    <select id="valorB">
+        <option value="true">VERDADEIRO</option>
+        <option value="false">FALSO</option>
+    </select><br><br>
+
+    <button onclick="verificarValores()">Verificar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function verificarValores() {
+            
+            const A = document.getElementById('valorA').value === 'true';
+            const B = document.getElementById('valorB').value === 'true';
+
+            let mensagem = "";
+
+            if (A && B) {
+                mensagem = "Ambos os valores (A e B) são **VERDADEIRO**.";
+            } 
+            else if (!A && !B) {
+                mensagem = "Ambos os valores (A e B) são **FALSO**.";
+            } 
+            else {
+                mensagem = "Os valores de A e B são diferentes (um é VERDADEIRO e o outro é FALSO).";
+                 }
+            document.getElementById('resultado').innerHTML = mensagem;
+        }
+    </script>
+
+</body>
+</html>

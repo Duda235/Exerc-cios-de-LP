@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Descubra o Antecessor e Sucessor</h1>
+
+    <p>Insira um número inteiro para ver seu antecessor e sucessor:</p>
+
+    <label for="numeroInput">Número Inteiro:</label>
+    <input type="number" id="numeroInput"><br>
+
+    <button onclick="calcularAntecessorSucessor()">Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcularAntecessorSucessor() {
+            const numero = parseInt(document.getElementById('numeroInput').value);
+
+            if (isNaN(numero)) {
+                document.getElementById('resultado').innerText = "Por favor, insira um número inteiro válido.";
+                return;
+            }
+
+            const antecessor = numero - 1;
+            const sucessor = numero + 1;
+
+            document.getElementById('resultado').innerText = `O antecessor de ${numero} é ${antecessor} e o sucessor é ${sucessor}.`;
+        }
+    </script>
+    
+</body>
+</html>

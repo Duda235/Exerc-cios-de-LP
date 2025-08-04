@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 15</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Calculadora de Idade</h1> <hr>
+
+    <label for="birthYear">Digite o ano de nascimento:</label>
+    <input type="number" id="birthYear" placeholder="Ex: 1990">
+    <button onclick="calculateAge()">Calcular Idade</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateAge() {
+            const birthYearInput = document.getElementById("birthYear");
+            const birthYear = parseInt(birthYearInput.value);
+
+            if (isNaN(birthYear) || birthYear <= 0) {
+                document.getElementById("result").innerText = "Por favor, insira um ano de nascimento válido.";
+                return;
+            }
+
+            const currentYear = 2025;
+            const currentMonth = 8;
+            const currentDay = 1;
+            const yearsLived = currentYear - birthYear;
+            const totalDaysLived = yearsLived * 365;
+            const monthsLived = Math.floor(totalDaysLived / 30);
+            const remainingDays = totalDaysLived % 30;
+            const finalYears = Math.floor(monthsLived / 12);
+            const finalMonths = monthsLived % 12;
+
+            document.getElementById("result").innerText = `Essa pessoa já viveu aproximadamente: ${finalYears} anos, ${finalMonths} meses e ${remainingDays} dias.`;
+        }
+    </script>
+</body>
+</html>

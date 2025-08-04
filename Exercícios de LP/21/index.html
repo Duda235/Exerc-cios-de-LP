@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 21</title>
+    <style>
+ body {
+  background-color:darkgray;
+}
+
+h1 {
+  color: #003366;
+}
+
+p{
+    color: #000000;
+}
+    </style>
+</head>
+<body>
+    <h1>Gerador de Número Aleatório (0-100)</h1> <hr>
+
+    <button onclick="generateRandomNumber()">Gerar Novo Número</button>
+
+    <div id="randomNumberDisplay">
+        Clique no botão para gerar um número.
+    </div>
+
+    <script>
+        function generateRandomNumber() {
+
+            const randomNumber = Math.floor(Math.random() * 101); 
+
+            document.getElementById("randomNumberDisplay").innerText = randomNumber;
+        }
+    </script>
+
+</body>
+</html>
